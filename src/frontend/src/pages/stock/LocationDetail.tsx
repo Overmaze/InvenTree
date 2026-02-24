@@ -315,7 +315,7 @@ export default function Stock() {
   const scanInStockItem = useBarcodeScanDialog({
     title: t`Scan Stock Item`,
     modelType: ModelType.stockitem,
-    callback: async (barcode, response) => {
+    callback: async (_barcode, response) => {
       const item = response.stockitem.instance;
 
       // Scan the stock item into the current location
@@ -346,7 +346,7 @@ export default function Stock() {
   const scanInStockLocation = useBarcodeScanDialog({
     title: t`Scan Stock Location`,
     modelType: ModelType.stocklocation,
-    callback: async (barcode, response) => {
+    callback: async (_barcode, response) => {
       const pk = response.stocklocation.pk;
 
       // Set the parent location

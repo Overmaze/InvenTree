@@ -11,13 +11,11 @@ import {
 import { useEffect, useMemo, useState } from 'react';
 
 import { ApiEndpoints } from '@lib/enums/ApiEndpoints';
-import { ModelType } from '@lib/enums/ModelType';
 import { apiUrl } from '@lib/functions/Api';
 import { toNumber } from '@lib/functions/Conversion';
 import type {
   ApiFormAdjustFilterType,
-  ApiFormFieldSet,
-  ApiFormFieldType
+  ApiFormFieldSet
 } from '@lib/types/Forms';
 import { api } from '../App';
 import { useGlobalSettingsState } from '../states/SettingsStates';
@@ -92,7 +90,7 @@ export function useLoanOrderFields({
 }
 
 export function useLoanOrderLineItemFields({
-  borrowerCompanyId,
+  borrowerCompanyId: _borrowerCompanyId,
   orderId,
   create,
   currency

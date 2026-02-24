@@ -10,7 +10,7 @@ import AutoFillRightSection from './AutoFillRightSection';
  */
 export default function TextField({
   controller,
-  fieldName,
+  fieldName: _fieldName,
   definition,
   placeholderAutofill,
   onChange,

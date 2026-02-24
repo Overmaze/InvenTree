@@ -288,7 +288,7 @@ export function TemplateEditor(props: Readonly<TemplateEditorProps>) {
             }}
           >
             <Tabs.List>
-              {editors.map((Editor, index) => {
+              {editors.map((Editor, _index) => {
                 return (
                   <Tabs.Tab
                     key={Editor.key}

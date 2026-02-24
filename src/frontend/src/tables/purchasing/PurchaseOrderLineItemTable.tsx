@@ -74,7 +74,7 @@ export function PurchaseOrderLineItemTable({
 }>) {
   const table = useTable('purchase-order-line-item');
 
-  const globalSettings = useGlobalSettingsState();
+  const _globalSettings = useGlobalSettingsState();
   const navigate = useNavigate();
   const user = useUserState();
 

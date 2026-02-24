@@ -123,7 +123,7 @@ export default function PartTestResultTable({
   }, [partId, testResultFields]);
 
   const generateTestResults = useCallback(
-    (data: any, form: UseFormReturn) => {
+    (data: any, _form: UseFormReturn) => {
       // Generate a list of test results for each selected output
       const results = table.selectedRecords.map((record: any) => {
         return {
@@ -327,7 +327,7 @@ export default function PartTestResultTable({
         key='add-test-result'
         tooltip={t`Add Test Result`}
         disabled={!table.hasSelectedRecords}
-        onClick={(event: any) => {
+        onClick={(_event: any) => {
           createTestResultMultiple.open();
         }}
       />
@@ -340,7 +340,7 @@ export default function PartTestResultTable({
         icon: <IconCirclePlus />,
         color: 'green',
         title: t`Add Test Result`,
-        onClick: (event: any) => {
+        onClick: (_event: any) => {
           setSelectedOutput(record.pk);
           setSelectedTemplate(undefined);
           createTestResult.open();

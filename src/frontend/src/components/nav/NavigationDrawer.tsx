@@ -44,7 +44,7 @@ function DrawerContent({ closeFunc }: Readonly<{ closeFunc?: () => void }>) {
 
   const globalSettings = useGlobalSettingsState();
 
-  const [scrollHeight, setScrollHeight] = useState(0);
+  const [_scrollHeight, setScrollHeight] = useState(0);
   const ref = useRef(null);
   const { height } = useViewportSize();
 

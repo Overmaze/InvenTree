@@ -165,7 +165,7 @@ export function RenderInlineModel({
   prefix,
   suffix,
   image,
-  labels,
+  labels: _labels,
   url,
   navigate,
   showSecondary = true,

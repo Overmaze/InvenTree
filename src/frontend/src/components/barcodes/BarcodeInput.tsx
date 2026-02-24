@@ -31,8 +31,8 @@ export function BarcodeInput({
   onScan,
   error,
   processing,
-  label = t`Barcode`,
-  actionText = t`Scan`
+  label: _label = t`Barcode`,
+  actionText: _actionText = t`Scan`
 }: Readonly<BarcodeInputProps>) {
   const globalSettings = useGlobalSettingsState();
 

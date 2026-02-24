@@ -169,7 +169,7 @@ export default function DashboardLayout() {
   }, [widgets]);
 
   const onLayoutChange = useCallback(
-    (layout: any, newLayouts: any) => {
+    (_layout: any, newLayouts: any) => {
       // Reconstruct layouts based on the widget requirements
       Object.keys(newLayouts).forEach((key) => {
         newLayouts[key] = updateLayoutForWidget(

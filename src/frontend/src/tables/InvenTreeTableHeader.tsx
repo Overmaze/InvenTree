@@ -119,7 +119,7 @@ export default function InvenTreeTableHeader({
       }
     },
     successMessage: t`Items deleted`,
-    onFormError: (response) => {
+    onFormError: (_response) => {
       showNotification({
         id: 'bulk-delete-error',
         title: t`Error`,

@@ -85,7 +85,7 @@ export function TableFieldErrorWrapper({
 
 export function TableField({
   definition,
-  fieldName,
+  fieldName: _fieldName,
   control
 }: Readonly<{
   definition: ApiFormFieldType;
@@ -111,7 +111,7 @@ export function TableField({
     field.onChange(val);
   };
 
-  const fieldDefinition = useMemo(() => {
+  const _fieldDefinition = useMemo(() => {
     return {
       ...definition,
       modelRenderer: undefined,

@@ -18,8 +18,6 @@ import stock.models as stock_models
 from data_exporter.mixins import DataExportViewMixin
 from generic.states.api import StatusView
 from InvenTree.api import (
-    BulkUpdateMixin,
-    ListCreateDestroyAPIView,
     meta_path,
     ParameterListMixin,
 )
@@ -32,7 +30,6 @@ from InvenTree.filters import (
 from InvenTree.helpers import str2bool
 from InvenTree.mixins import (
     CreateAPI,
-    ListAPI,
     ListCreateAPI,
     OutputOptionsMixin,
     RetrieveUpdateDestroyAPI,
@@ -41,7 +38,6 @@ from InvenTree.mixins import (
 from loan import models, serializers
 from loan.status_codes import (
     LoanOrderLineStatus,
-    LoanOrderLineStatusGroups,
     LoanOrderStatus,
     LoanOrderStatusGroups,
 )

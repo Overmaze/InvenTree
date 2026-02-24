@@ -85,7 +85,7 @@ export const InvenTreeQRCode = ({
           pk: mdl_prop.pk
         })
         .then((res) => res.data?.barcode ?? ('' as string))
-        .catch((error) => '');
+        .catch((_error) => '');
     }
   });
 
@@ -158,7 +158,7 @@ export const QRCodeLink = ({ mdl_prop }: { mdl_prop: QrCodeType }) => {
         [mdl_prop.model]: mdl_prop.pk,
         barcode: barcode
       })
-      .then((response) => {
+      .then((_response) => {
         setError('');
         modals.closeAll();
         location.reload();
@@ -187,7 +187,7 @@ export const QRCodeUnlink = ({ mdl_prop }: { mdl_prop: QrCodeType }) => {
       .post(apiUrl(ApiEndpoints.barcode_unlink), {
         [mdl_prop.model]: mdl_prop.pk
       })
-      .then((response) => {
+      .then((_response) => {
         modals.closeAll();
         location.reload();
       });

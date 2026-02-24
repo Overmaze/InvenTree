@@ -422,7 +422,7 @@ export default function ParametricDataTable({
             ...parametricQueryFilters
           },
           modelType: modelType,
-          onCellClick: ({ event, record, index, column, columnIndex }) => {
+          onCellClick: ({ event, record, index: _index, column, columnIndex: _columnIndex }) => {
             cancelEvent(event);
 
             // Is this a "parameter" cell?

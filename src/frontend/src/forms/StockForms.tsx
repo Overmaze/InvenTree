@@ -531,19 +531,12 @@ type StockAdjustmentItemWithRecord = {
 type TableFieldRefreshFn = (idx: number) => void;
 type TableFieldChangeFn = (idx: number, key: string, value: any) => void;
 
-type StockRow = {
-  item: StockAdjustmentItemWithRecord;
-  idx: number;
-  changeFn: TableFieldChangeFn;
-  removeFn: TableFieldRefreshFn;
-};
-
 function StockOperationsRow({
   props,
   transfer = false,
   changeStatus = false,
   add = false,
-  setMax = false,
+  setMax: _setMax = false,
   merge = false,
   record
 }: {
@@ -1484,7 +1477,7 @@ export function useTestResultFields({
           include_inherited: true,
           part: partId
         },
-        onValueChange: (value: any, record: any) => {
+        onValueChange: (_value: any, record: any) => {
           // Adjust the type of the "value" field based on the selected template
           if (record?.choices) {
             const _choices: string[] = record.choices.split(',');

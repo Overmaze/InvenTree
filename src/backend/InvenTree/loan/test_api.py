@@ -94,14 +94,14 @@ class LoanOrderListTest(LoanOrderTestCase):
             'reference': 'LO-0002',
             'borrower_company': supplier.pk,
         }
-        response = self.post(url, data, expected_code=400)
+        self.post(url, data, expected_code=400)
 
     def test_filter_overdue(self):
         """Test filtering by overdue status."""
         from datetime import date, timedelta
 
         # Create an overdue loan order
-        overdue_order = LoanOrder.objects.create(
+        LoanOrder.objects.create(
             reference='LO-OVERDUE',
             borrower_company=self.customer,
             status=LoanOrderStatus.ISSUED.value,
@@ -109,7 +109,7 @@ class LoanOrderListTest(LoanOrderTestCase):
         )
 
         # Create a not overdue loan order
-        not_overdue_order = LoanOrder.objects.create(
+        LoanOrder.objects.create(
             reference='LO-NOT-OVERDUE',
             borrower_company=self.customer,
             status=LoanOrderStatus.ISSUED.value,
@@ -165,7 +165,7 @@ class LoanOrderDetailTest(LoanOrderTestCase):
     def test_delete_loan_order(self):
         """Test deleting a loan order."""
         url = reverse('api-loan-order-detail', kwargs={'pk': self.loan_order.pk})
-        response = self.delete(url, expected_code=204)
+        self.delete(url, expected_code=204)
 
         # Verify deletion
         self.assertFalse(LoanOrder.objects.filter(pk=self.loan_order.pk).exists())
@@ -191,7 +191,7 @@ class LoanOrderStateTransitionTest(LoanOrderTestCase):
     def test_issue_loan_order(self):
         """Test issuing a loan order."""
         url = reverse('api-loan-order-issue', kwargs={'pk': self.loan_order.pk})
-        response = self.post(url, {}, expected_code=200)
+        self.post(url, {}, expected_code=200)
 
         self.loan_order.refresh_from_db()
         self.assertEqual(self.loan_order.status, LoanOrderStatus.ISSUED.value)
@@ -203,7 +203,7 @@ class LoanOrderStateTransitionTest(LoanOrderTestCase):
         self.loan_order.issue_order()
 
         url = reverse('api-loan-order-hold', kwargs={'pk': self.loan_order.pk})
-        response = self.post(url, {}, expected_code=200)
+        self.post(url, {}, expected_code=200)
 
         self.loan_order.refresh_from_db()
         self.assertEqual(self.loan_order.status, LoanOrderStatus.ON_HOLD.value)
@@ -211,7 +211,7 @@ class LoanOrderStateTransitionTest(LoanOrderTestCase):
     def test_cancel_loan_order(self):
         """Test cancelling a loan order."""
         url = reverse('api-loan-order-cancel', kwargs={'pk': self.loan_order.pk})
-        response = self.post(url, {}, expected_code=200)
+        self.post(url, {}, expected_code=200)
 
         self.loan_order.refresh_from_db()
         self.assertEqual(self.loan_order.status, LoanOrderStatus.CANCELLED.value)
@@ -226,7 +226,7 @@ class LoanOrderStateTransitionTest(LoanOrderTestCase):
         )
 
         url = reverse('api-loan-order-return', kwargs={'pk': self.loan_order.pk})
-        response = self.post(url, {}, expected_code=200)
+        self.post(url, {}, expected_code=200)
 
         self.loan_order.refresh_from_db()
         self.assertEqual(self.loan_order.status, LoanOrderStatus.RETURNED.value)
@@ -242,7 +242,7 @@ class LoanOrderStateTransitionTest(LoanOrderTestCase):
         )
 
         url = reverse('api-loan-order-convert', kwargs={'pk': self.loan_order.pk})
-        response = self.post(url, {}, expected_code=200)
+        self.post(url, {}, expected_code=200)
 
         self.loan_order.refresh_from_db()
         self.assertEqual(self.loan_order.status, LoanOrderStatus.CONVERTED_TO_SALE.value)
@@ -254,7 +254,7 @@ class LoanOrderStateTransitionTest(LoanOrderTestCase):
             borrower_company=self.customer,
         )
         url = reverse('api-loan-order-issue', kwargs={'pk': empty_order.pk})
-        response = self.post(url, {}, expected_code=400)
+        self.post(url, {}, expected_code=400)
 
     def test_invalid_transition(self):
         """Test that invalid state transitions fail."""
@@ -263,7 +263,7 @@ class LoanOrderStateTransitionTest(LoanOrderTestCase):
 
         # Try to issue a cancelled order
         url = reverse('api-loan-order-issue', kwargs={'pk': self.loan_order.pk})
-        response = self.post(url, {}, expected_code=400)
+        self.post(url, {}, expected_code=400)
 
 
 @unittest.skip("Line item API endpoints not fully registered")
@@ -359,7 +359,7 @@ class LoanOrderAllocationTest(LoanOrderTestCase):
             'item': self.stock_item.pk,
             'quantity': 10,  # Only 5 available
         }
-        response = self.post(url, data, expected_code=400)
+        self.post(url, data, expected_code=400)
 
 
 class LoanOrderShippingTest(LoanOrderTestCase):
@@ -392,7 +392,7 @@ class LoanOrderShippingTest(LoanOrderTestCase):
                 }
             ]
         }
-        response = self.post(url, data, expected_code=200)
+        self.post(url, data, expected_code=200)
 
         # Verify line item was updated
         self.line_item.refresh_from_db()
@@ -419,7 +419,7 @@ class LoanOrderShippingTest(LoanOrderTestCase):
             ],
             'location': self.location.pk,
         }
-        response = self.post(url, data, expected_code=200)
+        self.post(url, data, expected_code=200)
 
         # Verify allocation was updated
         allocation.refresh_from_db()
@@ -840,7 +840,7 @@ class LoanOrderPermissionTest(InvenTreeAPITestCase):
         data = {'notes': 'Attempting approval'}
 
         # Should fail with 403
-        response = self.post(url, data, expected_code=403)
+        self.post(url, data, expected_code=403)
 
     def test_approve_with_superuser(self):
         """Test that superuser can approve."""
@@ -852,7 +852,7 @@ class LoanOrderPermissionTest(InvenTreeAPITestCase):
 
         data = {'notes': 'Approved by superuser'}
 
-        response = self.post(url, data, expected_code=200)
+        self.post(url, data, expected_code=200)
 
         # Verify order was approved
         self.order.refresh_from_db()
@@ -933,7 +933,7 @@ class LoanOrderSalesOrderIntegrationTest(InvenTreeAPITestCase):
             ],
         }
 
-        response = self.post(url, data, expected_code=200)
+        self.post(url, data, expected_code=200)
 
         # Verify sales order was created
         so_count = SalesOrder.objects.filter(customer=self.customer).count()
@@ -1206,7 +1206,7 @@ class LoanOrderEdgeCaseComprehensiveTest(InvenTreeAPITestCase):
         }
 
         # Should fail because order not issued yet
-        response = self.post(url, data, expected_code=400)
+        self.post(url, data, expected_code=400)
 
     @unittest.skip("Cannot create line items on cancelled orders - model validation prevents it")
     def test_convert_cancelled_order(self):
@@ -1236,7 +1236,7 @@ class LoanOrderEdgeCaseComprehensiveTest(InvenTreeAPITestCase):
             ],
         }
 
-        response = self.post(url, data, expected_code=400)
+        self.post(url, data, expected_code=400)
 
     def test_convert_line_from_different_order(self):
         """Test error when line item belongs to different order."""
@@ -1369,7 +1369,7 @@ class LoanOrderEdgeCaseComprehensiveTest(InvenTreeAPITestCase):
         }
 
         # Should succeed - price is optional
-        response = self.post(url, data, expected_code=200)
+        self.post(url, data, expected_code=200)
 
     def test_convert_extremely_large_quantity(self):
         """Test conversion with extremely large quantity."""
@@ -1399,7 +1399,7 @@ class LoanOrderEdgeCaseComprehensiveTest(InvenTreeAPITestCase):
             ],
         }
 
-        response = self.post(url, data, expected_code=200)
+        self.post(url, data, expected_code=200)
 
     def test_convert_already_fully_converted(self):
         """Test error when trying to convert already fully converted items."""
@@ -1494,7 +1494,7 @@ class LoanOrderEdgeCaseComprehensiveTest(InvenTreeAPITestCase):
             'existing_sales_order': 99999,  # Doesn't exist
         }
 
-        response = self.post(url, data, expected_code=400)
+        self.post(url, data, expected_code=400)
 
     def test_convert_with_so_from_different_customer(self):
         """Test conversion with SO from different customer."""
@@ -1540,7 +1540,7 @@ class LoanOrderEdgeCaseComprehensiveTest(InvenTreeAPITestCase):
 
         # Should succeed but may have business logic issues
         # This is a warning scenario, not necessarily an error
-        response = self.post(url, data, expected_code=200)
+        self.post(url, data, expected_code=200)
 
     def test_sell_returned_items_with_nothing_returned(self):
         """Test error selling returned items when nothing returned."""
@@ -1648,7 +1648,7 @@ class LoanOrderEdgeCaseComprehensiveTest(InvenTreeAPITestCase):
         }
 
         # Should fail validation for line2, not process line1
-        response = self.post(url, data, expected_code=400)
+        self.post(url, data, expected_code=400)
 
         # Verify line1 was NOT converted (atomic transaction)
         line1.refresh_from_db()
@@ -1683,7 +1683,7 @@ class LoanOrderEdgeCaseComprehensiveTest(InvenTreeAPITestCase):
             ],
         }
 
-        response = self.post(url, data, expected_code=200)
+        self.post(url, data, expected_code=200)
 
         line.refresh_from_db()
         self.assertEqual(line.converted_quantity, 100)
@@ -1717,7 +1717,7 @@ class LoanOrderEdgeCaseComprehensiveTest(InvenTreeAPITestCase):
             ],
         }
 
-        response = self.post(url, data, expected_code=400)
+        self.post(url, data, expected_code=400)
 
 
 class LoanOrderConcurrencyTest(InvenTreeAPITestCase):

@@ -34,7 +34,7 @@ function AllUnitTable() {
         enableColumnSwitching: false,
         dataFormatter: (data: any) => {
           const units = data.available_units ?? {};
-          return Object.entries(units).map(([key, values]: [string, any]) => {
+          return Object.entries(units).map(([_key, values]: [string, any]) => {
             return {
               name: values.name,
               is_alias: values.is_alias,

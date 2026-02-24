@@ -269,13 +269,13 @@ export function InvenTreeTable<T extends Record<string, any>>({
         hidden: hidden,
         resizable: col.resizable ?? true,
         title: col.title ?? fieldNames[col.accessor] ?? `${col.accessor}`,
-        cellsStyle: (record: any, index: number) => {
+        cellsStyle: (_record: any, _index: number) => {
           const width = (col as any).minWidth ?? 100;
           return {
             minWidth: width
           };
         },
-        titleStyle: (record: any, index: number) => {
+        titleStyle: (_record: any, _index: number) => {
           const width = (col as any).minWidth ?? 100;
           return {
             minWidth: width
