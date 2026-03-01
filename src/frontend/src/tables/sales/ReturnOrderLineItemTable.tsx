@@ -210,7 +210,7 @@ export default function ReturnOrderLineItemTable({
   const receiveLineItems = useReceiveReturnOrderLineItems({
     orderId: orderId,
     items: selectedItems,
-    onFormSuccess: (data: any) => table.refreshTable()
+    onFormSuccess: (_data: any) => table.refreshTable()
   });
 
   const rowActions = useCallback(

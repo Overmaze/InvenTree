@@ -21,7 +21,7 @@ export default function ImporterStatus({
   }, [session.status]);
 
   // Periodically refresh the import session data
-  const _interval = useInterval(
+  useInterval(
     () => {
       session.refreshSession();
     },

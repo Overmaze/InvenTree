@@ -100,7 +100,7 @@ const tooltips = hoverTooltip((view, pos, side) => {
     pos: start,
     end,
     above: true,
-    create(view) {
+    create(_view) {
       return { dom: renderHelp(tagsMap[text]) };
     }
   };
@@ -125,7 +125,7 @@ const extensions = [
   })
 ];
 
-export const CodeEditorComponent: EditorComponent = forwardRef((props, ref) => {
+export const CodeEditorComponent: EditorComponent = forwardRef((_props, ref) => {
   const editor = useRef<HTMLDivElement | null>(null);
   const [code, setCode] = useState('');
   const { setContainer } = useCodeMirror({

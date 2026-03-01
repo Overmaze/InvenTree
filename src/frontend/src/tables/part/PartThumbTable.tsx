@@ -135,7 +135,7 @@ export function PartThumbTable({ pk, setImage }: Readonly<ThumbTableProps>) {
   // Fetch thumbnails from API
   const thumbQuery = useQuery({
     queryKey: [ApiEndpoints.part_thumbs_list, page, searchText],
-    throwOnError: (error: any) => {
+    throwOnError: (_error: any) => {
       setTotalPages(1);
       setPage(1);
       return true;
@@ -178,7 +178,7 @@ export function PartThumbTable({ pk, setImage }: Readonly<ThumbTableProps>) {
                     selectImage={setThumbImage}
                   />
                 ))
-              : [...Array(limit)].map((elem, idx) => (
+              : [...Array(limit)].map((_elem, idx) => (
                   <Skeleton
                     height={150}
                     width={150}

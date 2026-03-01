@@ -20,7 +20,7 @@ import { LoanOrderTable } from '../../tables/loan/LoanOrderTable';
 export default function LoanIndex() {
   const user = useUserState();
 
-  const [tab, setTab] = useLocalStorage<string>({
+  const [_tab, _setTab] = useLocalStorage<string>({
     key: 'loan-index-tab',
     defaultValue: 'loanorders'
   });
@@ -61,7 +61,7 @@ export default function LoanIndex() {
         )
       }
     ];
-  }, [user]);
+  }, []);
 
   if (!user.isLoggedIn() || !user.hasViewRole(UserRoles.loan_order)) {
     return <PermissionDenied />;

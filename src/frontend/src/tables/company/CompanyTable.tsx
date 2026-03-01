@@ -153,7 +153,7 @@ export function CompanyTable({
           params: {
             ...params
           },
-          onRowClick: (record: any, index: number, event: any) => {
+          onRowClick: (record: any, _index: number, event: any) => {
             if (record.pk) {
               const base = path ?? 'company';
               navigateToLink(`/${base}/${record.pk}`, navigate, event);

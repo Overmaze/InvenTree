@@ -37,7 +37,7 @@ from InvenTree.fields import (
     InvenTreeURLField,
     RoundingDecimalField,
 )
-from InvenTree.helpers import decimal2string, pui_url
+from InvenTree.helpers import pui_url
 from InvenTree.helpers_model import notify_responsible
 from loan.events import LoanOrderEvents
 from loan.status_codes import (

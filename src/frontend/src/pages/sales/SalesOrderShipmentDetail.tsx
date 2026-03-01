@@ -58,7 +58,7 @@ export default function SalesOrderShipmentDetail() {
   const user = useUserState();
   const navigate = useNavigate();
 
-  const userId = useMemo(() => user.userId(), [user]);
+  const _userId = useMemo(() => user.userId(), [user]);
 
   const {
     instance: shipment,

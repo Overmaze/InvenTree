@@ -104,7 +104,7 @@ export function useSalesOrderFields({
 }
 
 export function useSalesOrderLineItemFields({
-  customerId,
+  customerId: _customerId,
   orderId,
   create,
   currency

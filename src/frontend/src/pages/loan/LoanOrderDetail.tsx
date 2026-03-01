@@ -415,7 +415,7 @@ export default function LoanOrderDetail() {
         model_id: order.pk
       })
     ];
-  }, [order, id, user, loStatus, user]);
+  }, [order, detailsPanel, refreshInstance, orderCurrency, lineItemsEditable, extraLineFields]);
 
   const approveOrder = useCreateApiFormModal({
     url: apiUrl(ApiEndpoints.loan_order_approve, order.pk),

@@ -145,7 +145,7 @@ export function RelatedModelField({
 
   // Callback function to handle barcode scan results
   const onBarcodeScan = useCallback(
-    (barcode: string, response: any) => {
+    (_barcode: string, response: any) => {
       // Fetch model information from the response
       const modelData = response?.[definition.model ?? ''] ?? null;
 

@@ -53,7 +53,7 @@ export function usePluginPanels({
   const pluginQuery = useQuery({
     enabled: pluginPanelsEnabled && !!model && id !== undefined,
     queryKey: ['custom-plugin-panels', model, id, instance],
-    throwOnError: (error: any) => {
+    throwOnError: (_error: any) => {
       console.error('ERR: Failed to fetch plugin panels');
       return false;
     },

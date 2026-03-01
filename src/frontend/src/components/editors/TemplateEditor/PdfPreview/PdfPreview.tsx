@@ -8,7 +8,7 @@ import { api } from '../../../../App';
 import type { PreviewAreaComponent } from '../TemplateEditor';
 
 export const PdfPreviewComponent: PreviewAreaComponent = forwardRef(
-  (props, ref) => {
+  (_props, ref) => {
     const [pdfUrl, setPdfUrl] = useState('');
 
     useImperativeHandle(ref, () => ({

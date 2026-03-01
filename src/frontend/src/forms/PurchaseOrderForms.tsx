@@ -139,7 +139,7 @@ export function usePurchaseOrderLineItemFields({
           part_active: true,
           price_breaks: true
         },
-        onValueChange: (value, record) => {
+        onValueChange: (_value, record) => {
           setPriceBreaks(record?.price_breaks ?? []);
           setPart(record?.part_detail ?? {});
         },
@@ -826,7 +826,7 @@ export function useReceiveLineItems(props: LineItemsForm) {
       },
       items: {
         field_type: 'table',
-        value: filteredItems.map((elem, idx) => {
+        value: filteredItems.map((elem, _idx) => {
           return {
             line_item: elem.pk,
             location: elem.destination ?? elem.destination_detail?.pk ?? null,

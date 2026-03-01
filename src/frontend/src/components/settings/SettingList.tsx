@@ -93,7 +93,7 @@ export function SettingList({
 
   // Callback for editing a single setting instance
   const onValueEdit = useCallback(
-    (setting: Setting, confirmed: boolean) => {
+    (setting: Setting, _confirmed: boolean) => {
       setSetting(setting);
       editSettingModal.open();
     },

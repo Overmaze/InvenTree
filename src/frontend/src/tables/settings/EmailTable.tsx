@@ -43,7 +43,7 @@ export function EmailTable() {
     title: t`Send Test Email`,
     fields: { email: {} },
     successMessage: t`Email sent successfully`,
-    onFormSuccess: (data: any) => {
+    onFormSuccess: (_data: any) => {
       table.refreshTable();
     }
   });

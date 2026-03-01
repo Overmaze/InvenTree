@@ -13,7 +13,7 @@ export function QrModal({
   function close() {
     context.closeModal(id);
   }
-  function navigate() {
+  function _navigate() {
     context.closeModal(id);
   }
 

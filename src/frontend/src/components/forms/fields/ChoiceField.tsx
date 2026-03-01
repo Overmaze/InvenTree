@@ -10,7 +10,7 @@ import type { FieldValues, UseControllerReturn } from 'react-hook-form';
 export function ChoiceField({
   controller,
   definition,
-  fieldName
+  fieldName: _fieldName
 }: Readonly<{
   controller: UseControllerReturn<FieldValues, any>;
   definition: ApiFormFieldType;

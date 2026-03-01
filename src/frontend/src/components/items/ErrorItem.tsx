@@ -2,7 +2,7 @@ import { t } from '@lingui/core/macro';
 import { Alert, Text } from '@mantine/core';
 
 export function ErrorItem({
-  id,
+  id: _id,
   error
 }: Readonly<{ id: string; error?: any }>) {
   const error_message = error?.message || error?.toString() || t`Unknown error`;

@@ -985,7 +985,8 @@ This section provides quick-start instructions for setting up InvenTree in devel
 ### Prerequisites
 
 - Docker and Docker Compose installed
-- Git repository cloned
+- Git repository 
+- Checkout to `dev` branch
 - Sufficient disk space (recommended: 5GB+)
 
 ### Quick Start - Development Environment

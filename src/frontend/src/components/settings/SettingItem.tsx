@@ -116,7 +116,7 @@ function SettingValue({
             setModelInstance(null);
           }
         })
-        .catch((error) => {
+        .catch((_error) => {
           setModelInstance(null);
         });
     }

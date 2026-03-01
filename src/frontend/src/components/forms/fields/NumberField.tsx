@@ -9,7 +9,7 @@ import AutoFillRightSection, { AutoFillWarning } from './AutoFillRightSection';
  */
 export default function NumberField({
   controller,
-  fieldName,
+  fieldName: _fieldName,
   definition,
   placeholderAutofill,
   placeholderWarningCompare,

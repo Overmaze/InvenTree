@@ -62,7 +62,7 @@ export default function NotificationsPage() {
                     .patch(url, {
                       read: true
                     })
-                    .then((response) => {
+                    .then((_response) => {
                       unreadTable.refreshTable();
                     });
                 }
@@ -100,7 +100,7 @@ export default function NotificationsPage() {
                     .patch(url, {
                       read: false
                     })
-                    .then((response) => {
+                    .then((_response) => {
                       readTable.refreshTable();
                     });
                 }
@@ -112,7 +112,7 @@ export default function NotificationsPage() {
                 onClick: () => {
                   api
                     .delete(apiUrl(ApiEndpoints.notifications_list, record.pk))
-                    .then((response) => {
+                    .then((_response) => {
                       readTable.refreshTable();
                     });
                 }

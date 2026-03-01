@@ -325,7 +325,7 @@ export default function StockDetail() {
         label: t`Parent Item`,
         model: ModelType.stockitem,
         hidden: !stockitem.parent,
-        model_formatter: (model: any) => {
+        model_formatter: (_model: any) => {
           return t`Parent stock item`;
         }
       },
@@ -794,7 +794,7 @@ export default function StockDetail() {
   const scanIntoLocation = useBarcodeScanDialog({
     title: t`Scan Into Location`,
     modelType: ModelType.stocklocation,
-    callback: async (barcode, response) => {
+    callback: async (_barcode, response) => {
       const pk = response.stocklocation.pk;
 
       return api
@@ -824,14 +824,14 @@ export default function StockDetail() {
 
   const stockActions = useMemo(() => {
     // Can this stock item be transferred to a different location?
-    const canTransfer =
+    const _canTransfer =
       user.hasChangeRole(UserRoles.stock) &&
       !stockitem.sales_order &&
       !stockitem.belongs_to &&
       !stockitem.customer &&
       !stockitem.consumed_by;
 
-    const isBuilding = stockitem.is_building;
+    const _isBuilding = stockitem.is_building;
 
     const serial = stockitem.serial;
     const serialized =
