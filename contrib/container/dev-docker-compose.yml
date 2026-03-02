@@ -80,4 +80,7 @@ services:
             - ./:/home/inventree:z
         env_file:
             - contrib/container/docker.dev.env
+        environment:
+            # Vite proxy target must use the Docker service name to reach the backend
+            - VITE_PROXY_TARGET=http://inventree-dev-server:8000
         restart: unless-stopped

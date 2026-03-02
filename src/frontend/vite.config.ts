@@ -19,6 +19,11 @@ if (IS_IN_WSL) {
 // Output directory for the built files
 const OUTPUT_DIR = '../../src/backend/InvenTree/web/static/web';
 
+// Backend URL for the Vite proxy (used in development mode)
+// In Docker, set VITE_PROXY_TARGET to the backend service name (e.g. http://inventree-dev-server:8000)
+const VITE_PROXY_TARGET =
+  process.env.VITE_PROXY_TARGET || 'http://localhost:8000';
+
 // https://vitejs.dev/config/
 export default defineConfig(({ command, mode }) => {
   // In 'build' mode, we want to use an empty base URL (for static file generation)
@@ -73,12 +78,12 @@ export default defineConfig(({ command, mode }) => {
     server: {
       proxy: {
         '/media': {
-          target: 'http://localhost:8000',
+          target: VITE_PROXY_TARGET,
           changeOrigin: true,
           secure: true
         },
         '/static': {
-          target: 'http://localhost:8000',
+          target: VITE_PROXY_TARGET,
           changeOrigin: true,
           secure: true
         }

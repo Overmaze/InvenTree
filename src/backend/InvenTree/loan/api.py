@@ -24,7 +24,6 @@ from InvenTree.api import (
 from InvenTree.fields import InvenTreeOutputOption, OutputConfiguration
 from InvenTree.filters import (
     SEARCH_ORDER_FILTER,
-    SEARCH_ORDER_FILTER_ALIAS,
     InvenTreeDateFilter,
 )
 from InvenTree.helpers import str2bool
@@ -216,7 +215,7 @@ class LoanOrderList(
     """
 
     filterset_class = LoanOrderFilter
-    filter_backends = SEARCH_ORDER_FILTER_ALIAS
+    filter_backends = SEARCH_ORDER_FILTER
     output_options = LoanOrderOutputOptions
 
     ordering_field_aliases = {
@@ -664,7 +663,7 @@ class LoanOrderLineItemList(
 
     filterset_class = LoanOrderLineItemFilter
 
-    filter_backends = SEARCH_ORDER_FILTER_ALIAS
+    filter_backends = SEARCH_ORDER_FILTER
 
     output_options = LoanOrderLineItemOutputOptions
 
